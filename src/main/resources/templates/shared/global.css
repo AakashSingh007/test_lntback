@@ -1,0 +1,60 @@
+/* GLOBAL BASE STYLES (shared across all documents) */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+}
+
+.main-title {
+    font-size: 20pt;
+    font-weight: bold;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #333;
+    page-break-after: avoid;
+}
+
+.sub-title {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+}
+
+p, .field {
+    page-break-inside: avoid;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    page-break-inside: avoid;
+}
+
+.table th,
+.table td {
+    border: 1px solid #333;
+    padding: 6px;
+    font-size: 11pt;
+    page-break-inside: avoid;
+}
+
+.table tr {
+    page-break-inside: avoid;
+}
+
+.keep-together {
+    page-break-inside: avoid;
+    page-break-before: auto;
+    display: block;
+}
+
+

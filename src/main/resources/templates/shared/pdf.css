@@ -1,0 +1,44 @@
+/* PAGE LAYOUT RULES - used by OpenHTMLToPDF */
+
+@page {
+    margin-top: 120px;
+    margin-left: 50px;
+    margin-right: 50px;
+    margin-bottom: 150px;
+
+    @top-center {
+        content: element(header);
+    }
+
+    @bottom-center {
+        content: element(footer);
+    }
+}
+
+/* HEADER */
+.hf-header {
+    position: running(header);
+    height: 60px;
+}
+
+/* header logo aligned right */
+.hf-logo {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    height: 45px;
+}
+
+/* FOOTER */
+.footer-block {
+    position: running(footer);
+    text-align: center;
+    font-size: 11pt;
+    padding-top: 20px;
+}
+
+.footer-page::after {
+    content: "Page " counter(page) " of " counter(pages);
+    display: block;
+    margin-top: 20px; /* space above page number */
+}

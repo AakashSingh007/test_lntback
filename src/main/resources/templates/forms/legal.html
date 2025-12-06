@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+
+    <link rel="stylesheet" href="classpath:/templates/shared/global.css" />
+    <link rel="stylesheet" href="classpath:/templates/shared/pdf.css" />
+
+</head>
+
+<body>
+
+<#include "./shared/header.html" />
+<#include "./shared/footer.html" />
+
+<h1 class="main-title">LEGAL SCRUTINY REPORT</h1>
+
+<p class="field">
+    To<br />
+    <strong>The Branch Manager,</strong><br />
+    Home First Finance Company India Ltd.
+</p>
+
+<p><strong>SUB: LEGAL SCRUTINY REPORT IN RESPECT OF THE FILE OF:</strong> ${customerName?html}</p>
+<p><strong>Prop Code:</strong> ${propCode?html}</p>
+
+<p>
+    As desired by you, I am furnishing hereunder the legal scrutiny report in respect of the property
+    (described in Part-I hereto) acquired by: <strong>${customerName?html}</strong>
+</p>
+
+<div class="section-title">PART-I: DESCRIPTION OF THE PROPERTY</div>
+
+<p><strong>Property Address:</strong> ${propertyAddress?html}</p>
+
+<p class="sub-title"><strong>BOUNDARY As per Document:</strong></p>
+
+<table class="table">
+    <tr><th>East Side</th><td>${boundaryEast?html}</td></tr>
+    <tr><th>West Side</th><td>${boundaryWest?html}</td></tr>
+    <tr><th>North Side</th><td>${boundaryNorth?html}</td></tr>
+    <tr><th>South Side</th><td>${boundarySouth?html}</td></tr>
+</table>
+
+<div class="section-title">PART-II: LIST OF DOCUMENTS SUBMITTED BEFORE ME FOR SCRUTINY</div>
+
+<table class="table">
+    <tr>
+        <th>Sr</th>
+        <th>Document Description</th>
+        <th>Copy Type</th>
+    </tr>
+
+    <#list submittedDocs as doc>
+    <tr>
+        <td>${doc.index}</td>
+        <td>${doc.description?html}</td>
+        <td>${doc.copyType?html}</td>
+    </tr>
+</#list>
+</table>
+
+<div class="section-title">PART-III: FLOW OF TITLE OF PROPERTY</div>
+
+<div class="sub-title">PART-III-A: Title Flow Summary</div>
+
+<table class="table">
+    <tr>
+        <th>Sr</th>
+        <th>Date of Document</th>
+        <th>Executed By</th>
+        <th>In the Name Of</th>
+        <th>Document Details</th>
+        <th>Land Extent</th>
+    </tr>
+
+    <#list titleFlowSummary as t>
+    <tr>
+        <td>${t.index}</td>
+        <td>${t.date?html}</td>
+        <td>${t.executedBy?html}</td>
+        <td>${t.inNameOf?html}</td>
+        <td>${t.details?html}</td>
+        <td>${t.landExtent?html}</td>
+    </tr>
+</#list>
+</table>
+
+<div class="sub-title">PART-III-B: Detailed Title Flow</div>
+<p>${detailedTitleFlow?html}</p>
+
+<div class="section-title">PART-IV: EVIDENCE OF TITLE OF PROPERTY</div>
+<p>${evidenceOfTitle?html}</p>
+
+<div class="section-title">PART-V: OTHER PROVISIONS</div>
+
+<table class="table">
+    <tr><th>5.1 Provisions of the ULC Act 1976</th><td>${provisionULC?html}</td></tr>
+    <tr><th>5.2 Minor Interest</th><td>${minorInterest?html}</td></tr>
+    <tr><th>5.3 Revenue and Tenancy Regulations</th><td>${tenancyRegulations?html}</td></tr>
+    <tr><th>5.4 Converted under Land Revenue Law</th><td>${convertedLand?html}</td></tr>
+    <tr><th>5.5 Up-to-date Taxes/Land Revenue Paid?</th><td>${taxesPaid?html}</td></tr>
+    <tr><th>5.6 Original Docs for Last 13 Yrs Scrutinized?</th><td>${originalDocs13yrs?html}</td></tr>
+    <tr><th>5.7 Required Docs Available to Create Charge</th><td>${docsToCreateCharge?html}</td></tr>
+    <tr><th>5.8 All Owners’ Right to Transfer Property</th><td>${ownersRightToTransfer?html}</td></tr>
+    <tr><th>5.9 Can Mortgage via Deposit of Title Deed?</th><td>${canMortgage?html}</td></tr>
+    <tr><th>5.10 In Flat/Apartment Is Title Independent?</th><td>${apartmentTitleIndependent?html}</td></tr>
+    <tr><th>5.11 Title Transfer via POA to Applicant?</th><td>${transferViaPOA?html}</td></tr>
+    <tr><th>5.12 Does POA Holder Have Authority?</th><td>${poaAuthority?html}</td></tr>
+    <tr><th>5.13 Is POA Registered?</th><td>${poaRegistered?html}</td></tr>
+    <tr><th>5.14 Is Property on Lease?</th><td>${leaseStatus?html}</td></tr>
+    <tr><th>5.14.1 Lease Tenure</th><td>${leaseTenure?html}</td></tr>
+    <tr><th>5.15 Joint Family Property?</th><td>${jointFamily?html}</td></tr>
+    <tr><th>5.16 Reservation/Acquisition/Requisition?</th><td>${reservations?html}</td></tr>
+    <tr><th>5.17 SARFAESI Applicable</th><td>${sarfaesi?html}</td></tr>
+    <tr><th>5.18 Tribal (Adivasi) Land?</th><td>${adivasiLand?html}</td></tr>
+    <tr><th>5.19 Search Report</th><td>${searchReport?html}</td></tr>
+    <tr><th>5.19.1 Search Report Details</th><td>${searchReportDetails?html}</td></tr>
+    <tr><th>5.19.2 Advocate Name</th><td>${advocateName?html}</td></tr>
+    <tr><th>5.20 Whether EC Obtained?</th><td>${ecObtained?html}</td></tr>
+    <tr><th>5.20.1 EC Details</th><td>${ecDetails?html}</td></tr>
+    <tr><th>5.20.2 EC Applied By</th><td>${ecAppliedBy?html}</td></tr>
+    <tr><th>5.20.3 Encumbrance Details</th><td>${encumbranceDetails?html}</td></tr>
+    <tr><th>5.21 Builder Type (Private/Ltd)</th><td>${builderType?html}</td></tr>
+    <tr><th>5.21.1 ROC Search Report</th><td>${rocSearchReport?html}</td></tr>
+    <tr><th>5.21.2 ROC Report Submitted</th><td>${rocReportSubmitted?html}</td></tr>
+    <tr><th>5.21.3 Name of Bank (if Charge Exists)</th><td>${bankNameCharge?html}</td></tr>
+    <tr><th>5.21.4 NOC / Release Letter</th><td>${nocStatus?html}</td></tr>
+    <tr><th>5.22 Non-Agricultural Land Conversion</th><td>${naConversion?html}</td></tr>
+    <tr><th>5.23 Other Relevant Details</th><td>${otherDetails?html}</td></tr>
+</table>
+
+<p><strong>Remarks:</strong> ${remarks?html}</p>
+
+
+<div class="section-title">PART-VI: CERTIFICATE</div>
+
+<p>In view of the foregoing, I certify that the title deeds intended to be deposited relating to the property offered as security by way of equitable mortgage and the documents of title referred to above are perfect evidence of the title and that if the said equitable mortgage is created in the manner required by law, it would satisfy the requirements for creation of an equitable mortgage. I further certify that (Title Holder's Name), is owner of the said property (described in part-I above - Address) by virtue of documents provided (Document details / number). The said property is clear having a valid &amp; marketable title thereto.</p>
+
+<div class="section-title">PART-VII: TITLE SEARCH / N.E.C.</div>
+
+<p>"The undersigned has verified the record of last 13 years of the above land from the SRO &amp; Address and found that there is no encumbrance/charge of lien on the above property registered with SRO &amp; Address, from the year 20xx to till date, vide Receipt No. , dated :. ."</p>
+
+<p>The mortgage if created will be available to HFFCIL for the liability of the intending borrower. The mortgage should be created by borrower by way of deposit of the title deeds.</p>
+
+<div class="keep-together">
+<div class="section-title">DOCUMENTS REQUIRED FOR EQUITABLE MORTGAGE</div>
+
+<h3>Documents to be collected prior to disbursement (Annexure-I)</h3>
+
+<table class="table">
+    <tr>
+        <th>Sr</th>
+        <th>Document</th>
+        <th>Copy Type</th>
+    </tr>
+    <#list annexure1 as a1>
+    <tr>
+        <td>${a1.index}</td>
+        <td>${a1.description?html}</td>
+        <td>${a1.copyType?html}</td>
+    </tr>
+</#list>
+</table>
+</div>
+
+<h3>Documents to be collected after disbursement (Annexure-II)</h3>
+<table class="table">
+    <tr>
+        <th>Sr</th>
+        <th>Document</th>
+        <th>Copy Type</th>
+    </tr>
+    <#list annexure2 as a2>
+    <tr>
+        <td>${a2.index}</td>
+        <td>${a2.description?html}</td>
+        <td>${a2.copyType?html}</td>
+    </tr>
+</#list>
+</table>
+</body>
+</html>
